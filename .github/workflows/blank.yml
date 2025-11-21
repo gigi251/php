@@ -1,0 +1,83 @@
+Algoritmo "Matriz4x4"
+Var
+  mat: vetor[1..4,1..4] de inteiro
+  i, j, opcao: inteiro
+Inicio
+  // 1 Menu principal
+repita
+     Escreval("")
+     Escreval(" MENU DE OPCOES ")
+     Escreval("================")
+     Escreval("[1] Mostrar a Matriz")
+     Escreval("[2] Diagonal principal")
+     Escreval("[3] Triangulo Superior")
+     Escreval("[4] Triangulo Inferior")
+     Escreval("[5] Sair")
+     Escreva("Opcao: ")
+     Leia(Opcao)
+     Escreval("==============")
+     
+  se (opcao = 1) entao
+     // Mostrar a matriz inteira
+        Escreval("Matriz4x4")
+        para i <- 1 ate 4 faca
+           para j <- 1 ate 4 faca
+              Escreva(mat[i,j]:4) // :4 alinha de saida
+           fimpara
+  senao
+       se (opcao = 2) entao
+          // Diagonal principal
+             Escreval("Diaginal principal:")
+              para i <- 1 ate 4 faca
+                 Escreval("mat[", i, ",", i, "] = ", mat[i,i])
+              fimpara
+              
+       senao
+            se (opcao = 3) entao
+              // Triangulo Superior j >= i
+              Escreval("Triangulo superior (valores exibidos, outros vazios):")
+              para i <- 1 ate 4 faca
+                para j <- 1 ate 4 faca
+                   se (j >= i) entao
+                      Escreva(mat[i,j]:4)
+                   senao
+                      Escreva("  ") // mantem o espaçamento
+                   fimse
+                   Escreval("")
+                fimpara
+                
+           senao
+              se (opcao = 4) entao
+                // Triãngulo inferior j >= i
+             Escreval("Triangulo inferior (valores exibidos, outros vazios):")
+             para i <- 1 ate 4 faca
+                para j <- 1 ate 4 faca
+                   se (j <= i) entao
+                      Escreva(mat[i,j]:4)
+                   senao
+                      Escreva("  ")
+                   fimse
+                fimpara
+                Escreval("")
+             fimpara
+             
+             senao
+                se (opcao = 5) entao
+                   Escreval("Saindo...")
+                senao
+                   Escreval("Opcao invalida. Tente novamente.")
+                   fimse
+                fimse
+             fimse
+           fimse
+         fimse
+
+ate (opcao = 5)
+
+Escreval("Fim do Programa")
+Fimalgoritmo
+
+
+
+
+
